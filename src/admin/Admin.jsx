@@ -112,7 +112,7 @@ export default function Admin() {
     <div className="adm">
       <header className="adm-top"><h1>Manage projects</h1><div><a href="/" className="btn">View site</a> <button className="btn" onClick={logout}>Log out</button></div></header>
       <div className="adm-actions"><button className="btn" onClick={() => setEditing('new')}>Add project</button><button className="btn solid" onClick={save} disabled={!dirty}>Save changes to live site</button></div>
-      <p className="note" role="status">{dirty ? 'You have unsaved changes.' : msg}</p>
+      <p className="note" role="status">{msg || (dirty ? 'You have unsaved changes.' : '')}</p>
       <ul className="adm-list">
         {items.map((p, i) => (
           <li key={p.id}>
