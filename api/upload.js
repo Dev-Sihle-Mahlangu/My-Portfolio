@@ -14,5 +14,8 @@ export default async function handler(req, res) {
   try {
     const b = await put(`projects/${base}.${TYPES[type]}`, buf, { access: 'public', addRandomSuffix: true, contentType: type })
     res.status(200).json({ url: b.url })
-  } catch { res.status(500).json({ error: 'Upload failed. Check that a Blob store is connected.' }) }
+  } catch (e) {
+    console.error('upload error', e)
+    res.status(500).json({ error: 'Upload failed: ' + String(e?.message || e).slice(0, 300) })
+  }
 }
