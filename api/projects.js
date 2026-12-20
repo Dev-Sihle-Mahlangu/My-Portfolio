@@ -34,9 +34,12 @@ export default async function handler(req, res) {
       const out = input.map(clean)
       if (out.includes(null)) return res.status(400).json({ error: 'A project has an invalid id, title or link. Links must start with http:// or https://.' })
       if (new Set(out.map((p) => p.id)).size !== out.length) return res.status(400).json({ error: 'Two projects share the same id.' })
-      await put('data/projects.json', JSON.stringify({ projects: out }), { access: 'public', addRandomSuffix: false, allowOverwrite: true, contentType: 'application/json', cacheControlMaxAge: 0 })
+      await put('data/projects.json', JSON.stringify({ projects: out }), { access: 'public', addRandomSuffix: false, allowOverwrite: true, contentType: 'application/json', cacheControlMaxAge: 60 })
       return res.status(200).json({ ok: true })
     }
     res.status(405).end()
-  } catch (e) { res.status(500).json({ error: 'Storage error. Check that a Blob store is connected to this Vercel project.' }) }
+  } catch (e) {
+    console.error('projects error', e)
+    res.status(500).json({ error: 'Storage error: ' + String(e?.message || e).slice(0, 300) })
+  }
 }
