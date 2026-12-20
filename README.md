@@ -1,34 +1,24 @@
-# Sihle Mahlangu | Portfolio
+# Sihle Mahlangu Portfolio (React + Vite)
 
-Personal developer portfolio built with React and Vite.
+    npm install
+    npm run dev       # develop
+    npm run build     # production build in dist/ (deploy to Vercel as-is)
 
-## Run locally
+## Managing projects: edit only `src/data/projects.js`
+- **Add**: copy the commented example at the bottom of the array, uncomment it, give it a unique `id`.
+- **Edit / remove**: change or delete the object.
+- **Feature**: set `featured: true` (larger title, listed first, first featured project opens by default).
+- **Status**: `Planned`, `In Progress` or `Completed`. The badge always shows it.
+- **Category**: `Web Applications`, `Desktop Applications`, `Android Applications`, `AI`, `Other`. Filter buttons appear automatically for categories in use. For a new category name, add it to `categoryOrder` to control its position.
+- **Images**: drop the file in `public/projects/` and set `image: 'file.webp'`. Empty or missing images fall back to a generated tile.
+- **Links**: `github` and `demo` buttons appear only when the URL is not empty.
+- **Skills** (`src/data/skills.js`) are linked to projects automatically through each project's `technologies`.
+- **Journey** (`src/data/journey.js`), **contact details** (`src/data/site.js`).
 
-```bash
-npm install
-npm run dev
-```
+## Contact form
+Without configuration the form opens the visitor's email app. To send directly, create `.env` with `VITE_FORM_ENDPOINT=<your Formspree URL>`.
 
-Open the local URL it prints (usually http://localhost:5173).
+## Admin panel (live editing)
+Open `/admin` on the deployed site and log in. You can add, edit, reorder, feature and delete projects and upload images; **Save changes to live site** publishes instantly. Saved data lives in Vercel Blob. `src/data/projects.js` stays as the starting set and the fallback.
 
-## Build and deploy
-
-```bash
-npm run build
-npm run preview
-```
-
-Vercel detects Vite automatically. Push to GitHub and import the repo.
-
-## Where to edit things
-
-- Contact details and file links: `src/data/site.js`
-- CV PDF: replace `public/Sihle_Mahlangu_CV.pdf` (keep the same filename)
-- Transcript PDF: replace `public/Sihle_Mahlangu_Academic_Transcript.pdf`
-  (redact ID and student numbers first)
-- Portrait: replace the files in `src/assets/` (`sihle-portrait.jpg` and `.webp`, 4:5 ratio)
-- Transcript marks: `RECORD` in `src/components/Transcript.jsx`
-- Projects: `PROJECTS` in `src/components/Projects.jsx`
-- Skills: `GROUPS` in `src/components/Skills.jsx`
-- Colours and fonts: CSS variables at the top of `src/index.css`
-- Logo: `src/components/Logo.jsx` and `public/favicon.svg`
+Setup on Vercel: Project > Storage > create a **Blob** store and connect it to the project; Settings > Environment Variables: add `ADMIN_PASSWORD` and `SESSION_SECRET` (see `.env.example`); redeploy. Local testing of the admin needs `npx vercel dev`.

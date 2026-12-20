@@ -1,66 +1,34 @@
-const FACTS = [
-  { k: 'degree', v: 'BSc Information Technology (Software Development)' },
-  { k: 'institution', v: 'Richfield Graduate Institute of Technology' },
-  { k: 'graduating', v: '2026' },
-  { k: 'main stack', v: 'C#, .NET, SQL Server' },
-  { k: 'based in', v: 'Johannesburg, Gauteng, ZA' },
-  { k: 'looking for', v: 'Junior Developer, Graduate Developer, WIL and internships' },
+import { useState } from 'react'
+const layers = [
+  { id: 'ui', name: 'Interface', tools: 'React, HTML, CSS, Android', text: 'What people see and touch: web pages in React and screens in a native Android app.' },
+  { id: 'logic', name: 'Application logic', tools: 'C#, .NET, ASP.NET Core, Java, Python', text: 'The rules that make the software behave: bookings, validation, APIs and the link to a Python risk model.' },
+  { id: 'data', name: 'Database', tools: 'SQL Server, Entity Framework Core, SQLite', text: 'Where the information lives: relational design, migrations and the structure everything else depends on.' },
 ]
-
 export default function About() {
+  const [sel, setSel] = useState('data')
+  const cur = layers.find((l) => l.id === sel)
   return (
-    <section id="about">
-      <div className="wrap">
-        <p className="eyebrow left">About Me</p>
-        <h2 className="section-title left">Building software, one project at a time</h2>
-
-        <div className="about-grid">
-          <div className="about-body">
-            <p>
-              I'm a final-year BSc Information Technology (Software Development)
-              student at Richfield Graduate Institute of Technology in Johannesburg.
-              C# is my strongest language, and I have applied it with .NET, SQL
-              Server and object-oriented design, alongside Java for Android and
-              JavaScript and React for the web.
-            </p>
-            <p>
-              I learn by building. My projects include a console-based airline
-              management system backed by SQL Server, a native Android app with
-              SQLite persistence, and database work on a collaborative route-safety
-              application. I manage my code with Git and GitHub, and I care about
-              validation, debugging and testing.
-            </p>
-            <p>
-              I'm looking for a junior Software Developer, graduate developer or
-              Work Integrated Learning placement where I can contribute to reliable,
-              maintainable software and keep learning from experienced engineers.
-            </p>
+    <section id="about" className="about" aria-labelledby="about-h">
+      <h2 id="about-h" className="big">From the database to the screen.</h2>
+      <div className="about-grid">
+        <div className="about-text">
+          <p>I'm completing my BSc in Information Technology, specialising in Software Development, at Richfield Graduate Institute of Technology in Johannesburg.</p>
+          <p>I'm passionate about building practical applications that solve real problems. Application development, backend systems, databases, APIs and full-stack work interest me most, and I like understanding how every part of an application fits together.</p>
+        </div>
+        <div className="layers" role="tablist" aria-label="Layers of an application">
+          {layers.map((l, i) => (
+            <button key={l.id} role="tab" id={'t-' + l.id} aria-selected={sel === l.id} aria-controls="layer-panel" tabIndex={sel === l.id ? 0 : -1}
+              className={'layer'} style={{ '--i': i }} onClick={() => setSel(l.id)} onMouseEnter={() => setSel(l.id)}
+              onKeyDown={(e) => { const d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (d) { e.preventDefault(); const n = layers[(i + d + 3) % 3]; setSel(n.id); document.getElementById('t-' + n.id).focus() } }}>
+              {l.name}
+            </button>
+          ))}
+          <div id="layer-panel" role="tabpanel" aria-labelledby={'t-' + sel} className="layer-panel">
+            <strong>{cur.tools}</strong>
+            <p>{cur.text}</p>
           </div>
-
-          <dl className="facts">
-            {FACTS.map((f) => (
-              <div key={f.k} className="fact">
-                <dt className="mono">{f.k}</dt>
-                <dd>{f.v}</dd>
-              </div>
-            ))}
-          </dl>
         </div>
       </div>
-
-      <style>{`
-        .about-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 56px; margin-top: 32px; }
-        .about-body { display: flex; flex-direction: column; gap: 18px; color: var(--text-dim); font-size: 16px; line-height: 1.8; }
-        .facts { margin: 0; border-left: 1px solid var(--border); padding-left: 24px; }
-        .fact { margin-bottom: 18px; }
-        .fact:last-child { margin-bottom: 0; }
-        .fact dt { font-size: 11.5px; color: var(--cyan); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 3px; }
-        .fact dd { margin: 0; font-size: 14.5px; color: var(--text); }
-        @media (max-width: 820px) {
-          .about-grid { grid-template-columns: 1fr; gap: 36px; }
-          .facts { border-left: none; border-top: 1px solid var(--border); padding: 24px 0 0; }
-        }
-      `}</style>
     </section>
   )
 }
